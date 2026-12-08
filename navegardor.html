@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Opera 3.1</title>
+
+<style>
+
+/* ===============================
+   SISTEMA DE CORES
+================================ */
+
+:root{
+    --bg:#c0c0c0;
+    --light:#ffffff;
+    --shadow:#808080;
+    --dark:#000000;
+
+    --blue:#000080;
+    --blue2:#0000aa;
+
+    --red:#c40000;
+    --red-dark:#720000;
+
+    --panel:#d6d6d6;
+
+    --text:#111;
+}
+
+body.dark{
+    --bg:#404040;
+    --light:#888;
+    --shadow:#222;
+    --dark:#000;
+
+    --blue:#00005e;
+    --blue2:#000090;
+
+    --panel:#555;
+    --text:#eee;
+}
+
+/* ===============================
+   RESET
+================================ */
+
+*{
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+
+    margin:0;
+
+    overflow:hidden;
+
+    font-family:
+        "MS Sans Serif",
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    background:#222;
+
+    color:var(--text);
+}
+
+/* ===============================
+   JANELA PRINCIPAL
+================================ */
+
+.browser{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    background:var(--bg);
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+/* ===============================
+   TITLEBAR
+================================ */
+
+.titlebar{
+
+    height:34px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:4px;
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--blue2)
+        );
+}
+
+.logo{
+
+    width:25px;
+    height:25px;
+
+    margin-right:8px;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    position:relative;
+
+    box-shadow:
+
+        inset 2px 2px #ff7777,
+        inset -2px -2px var(--red-dark);
+}
+
+.logo::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:9px;
+    height:17px;
+
+    top:4px;
+    left:8px;
+
+    border-radius:50%;
+
+    background:#000080;
+}
+
+.title{
+
+    flex:1;
+
+    font-size:14px;
+
+    font-weight:bold;
+}
+
+.controls{
+
+    display:flex;
+
+    gap:3px;
+}
+
+.control{
+
+    width:25px;
+    height:22px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    background:var(--bg);
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+/* ===============================
+   BOTÕES
+================================ */
+
+button{
+
+    font-family:inherit;
+}
+
+.win-button{
+
+    cursor:pointer;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+.win-button:hover{
+
+    filter:brightness(1.08);
+}
+
+.win-button:active{
+
+    border-color:
+
+        var(--dark)
+        var(--light)
+        var(--light)
+        var(--dark);
+}
+
+/* ===============================
+   MENU
+================================ */
+
+.menu-bar{
+
+    height:29px;
+
+    display:flex;
+
+    align-items:center;
+
+    border-bottom:1px solid var(--shadow);
+}
+
+.menu{
+
+    position:relative;
+
+    padding:
+
+        6px 12px;
+
+    cursor:pointer;
+
+    font-size:13px;
+}
+
+.menu:hover{
+
+    background:var(--blue);
+
+    color:white;
+}
+
+.dropdown{
+
+    display:none;
+
+    position:absolute;
+
+    top:29px;
+    left:0;
+
+    width:210px;
+
+    z-index:1000;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+.menu:hover .dropdown{
+
+    display:block;
+}
+
+.option{
+
+    padding:
+
+        8px 12px;
+
+    cursor:pointer;
+}
+
+.option:hover{
+
+    background:var(--blue);
+
+    color:white;
+}
+
+/* ===============================
+   ABAS
+================================ */
+
+.tab-bar{
+
+    height:42px;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:3px;
+
+    padding:
+
+        5px 5px 0;
+
+    overflow-x:auto;
+
+    border-bottom:2px solid var(--dark);
+}
+
+.tab{
+
+    min-width:160px;
+    max-width:220px;
+
+    height:31px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    padding:
+
+        5px 7px;
+
+    cursor:pointer;
+
+    background:#999;
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        transparent
+        var(--light);
+}
+
+.tab.active{
+
+    background:var(--bg);
+
+    border-bottom:
+
+        2px solid var(--bg);
+}
+
+.tab-icon{
+
+    width:14px;
+    height:14px;
+
+    border-radius:50%;
+
+    background:var(--red);
+}
+
+.tab-title{
+
+    flex:1;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    text-overflow:ellipsis;
+
+    font-size:12px;
+}
+
+.close{
+
+    width:18px;
+    height:18px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-weight:bold;
+}
+
+.close:hover{
+
+    color:white;
+
+    background:var(--red);
+}
+
+.new-tab{
+
+    width:36px;
+    height:31px;
+
+    font-size:20px;
+}
+
+/* ===============================
+   TOOLBAR
+================================ */
+
+.toolbar{
+
+    min-height:48px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:5px;
+
+    padding:6px;
+
+    border-bottom:2px solid var(--shadow);
+}
+
+.tool{
+
+    width:37px;
+    height:34px;
+
+    font-size:16px;
+}
+
+.address-container{
+
+    flex:1;
+
+    display:flex;
+
+    align-items:center;
+
+    height:34px;
+
+    background:white;
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--shadow)
+        var(--light)
+        var(--light)
+        var(--shadow);
+}
+
+.protocol{
+
+    padding:
+
+        0 8px;
+
+    font-size:10px;
+
+    color:var(--blue);
+
+    font-weight:bold;
+}
+
+#address{
+
+    flex:1;
+
+    height:100%;
+
+    border:none;
+
+    outline:none;
+
+    padding:5px;
+
+    font-size:14px;
+
+    min-width:0;
+}
+
+.go{
+
+    height:34px;
+
+    padding:
+
+        0 16px;
+
+    font-weight:bold;
+}
+
+/* ===============================
+   ÁREA PRINCIPAL
+================================ */
+
+.main{
+
+    flex:1;
+
+    min-height:0;
+
+    display:flex;
+
+    overflow:hidden;
+}
+
+/* ===============================
+   SIDEBAR
+================================ */
+
+.sidebar{
+
+    width:210px;
+
+    flex-shrink:0;
+
+    background:var(--bg);
+
+    border-right:2px solid var(--dark);
+
+    transition:
+
+        width .2s ease;
+}
+
+.sidebar.closed{
+
+    width:0;
+
+    overflow:hidden;
+
+    border:none;
+}
+
+.side-header{
+
+    padding:8px;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:var(--blue);
+}
+
+.side-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px;
+
+    cursor:pointer;
+
+    border-bottom:1px solid var(--shadow);
+}
+
+.side-item:hover{
+
+    background:var(--blue);
+
+    color:white;
+}
+
+.side-icon{
+
+    width:28px;
+    height:28px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:var(--panel);
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+.side-footer{
+
+    margin-top:auto;
+
+    padding:12px;
+
+    font-size:11px;
+
+    color:var(--text);
+}
+
+/* ===============================
+   CONTEÚDO
+================================ */
+
+.content{
+
+    flex:1;
+
+    min-width:0;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:white;
+}
+
+.page{
+
+    width:100%;
+    height:100%;
+
+    overflow:auto;
+}
+
+/* ===============================
+   HOME
+================================ */
+
+.home{
+
+    min-height:100%;
+
+    padding:30px;
+
+    background:
+
+        repeating-linear-gradient(
+            0deg,
+            #c5c5c5,
+            #c5c5c5 2px,
+            #bebebe 2px,
+            #bebebe 4px
+        );
+}
+
+.home-header{
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:18px;
+
+    margin-bottom:30px;
+}
+
+.big-logo{
+
+    width:80px;
+    height:80px;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    position:relative;
+
+    box-shadow:
+
+        inset 6px 6px #ff7777,
+        inset -6px -6px var(--red-dark);
+}
+
+.big-logo::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:28px;
+    height:58px;
+
+    top:11px;
+    left:27px;
+
+    border-radius:50%;
+
+    background:#c0c0c0;
+}
+
+.brand-text{
+
+    font-size:46px;
+
+    font-weight:bold;
+
+    color:var(--blue);
+}
+
+.brand-text span{
+
+    color:var(--red);
+}
+
+.home-subtitle{
+
+    text-align:center;
+
+    margin-top:-20px;
+    margin-bottom:30px;
+
+    color:#444;
+
+    font-size:13px;
+}
+
+/* ===============================
+   PESQUISA
+================================ */
+
+.search-box{
+
+    display:flex;
+
+    max-width:750px;
+
+    margin:
+
+        auto
+        auto
+        30px;
+}
+
+.search-box input{
+
+    flex:1;
+
+    height:45px;
+
+    padding:10px;
+
+    font-size:16px;
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--shadow)
+        var(--light)
+        var(--light)
+        var(--shadow);
+}
+
+.search-box button{
+
+    width:130px;
+}
+
+/* ===============================
+   JANELA INTERNA
+================================ */
+
+.window{
+
+    max-width:1050px;
+
+    margin:auto;
+
+    background:var(--bg);
+
+    border:
+
+        3px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+.window-title{
+
+    padding:8px;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:var(--blue);
+}
+
+.window-content{
+
+    padding:15px;
+}
+
+/* ===============================
+   SPEED DIAL
+================================ */
+
+.speed-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(
+            auto-fit,
+            minmax(140px,1fr)
+        );
+
+    gap:15px;
+}
+
+.speed{
+
+    height:140px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+    background:var(--panel);
+
+    border:
+
+        3px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+
+    transition:
+
+        transform .15s;
+}
+
+.speed:hover{
+
+    transform:
+
+        translateY(-3px);
+
+    background:white;
+}
+
+.speed-logo{
+
+    width:52px;
+    height:52px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    background:var(--blue);
+}
+
+.speed:nth-child(2) .speed-logo{
+    background:#d00000;
+}
+
+.speed:nth-child(3) .speed-logo{
+    background:#222;
+}
+
+.speed:nth-child(4) .speed-logo{
+    background:#663399;
+}
+
+.speed:nth-child(5) .speed-logo{
+    background:#008000;
+}
+
+.speed:nth-child(6) .speed-logo{
+    background:#d26900;
+}
+
+/* ===============================
+   LISTAS
+================================ */
+
+.item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:12px;
+
+    margin-bottom:8px;
+
+    background:var(--panel);
+
+    border:
+
+        2px solid;
+
+    border-color:
+
+        var(--light)
+        var(--dark)
+        var(--dark)
+        var(--light);
+}
+
+.item-main{
+
+    flex:1;
+
+    cursor:pointer;
+}
+
+.item-main:hover{
+
+    text-decoration:underline;
+}
+
+/* ===============================
+   STATUS
+================================ */
+
+.statusbar{
+
+    height:27px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:4px;
+
+    border-top:2px solid var(--light);
+}
+
+#status{
+
+    flex:1;
+
+    padding:3px 6px;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    text-overflow:ellipsis;
+
+    border:
+
+        1px solid;
+
+    border-color:
+
+        var(--shadow)
+        var(--light)
+        var(--light)
+        var(--shadow);
+}
+
+.indicator{
+
+    padding:
+
+        3px 7px;
+
+    font-size:11px;
+
+    border:
+
+        1px solid;
+
+    border-color:
+
+        var(--shadow)
+        var(--light)
+        var(--light)
+        var(--shadow);
+}
+
+/* ===============================
+   NOTIFICAÇÃO
+================================ */
+
+.notification{
+
+    position:fixed;
+
+    right:20px;
+    bottom:40px;
+
+    padding:12px 18px;
+
+    color:white;
+
+    background:var(--blue);
+
+    border:
+
+        2px solid white;
+
+    z-index:5000;
+
+    display:none;
+
+    box-shadow:
+
+        5px 5px 0 black;
+}
+
+/* ===============================
+   RESPONSIVO
+================================ */
+
+@media(max-width:700px){
+
+    .sidebar{
+
+        width:58px;
+    }
+
+    .side-text,
+    .side-header,
+    .side-footer{
+
+        display:none;
+    }
+
+    .side-item{
+
+        justify-content:center;
+    }
+
+    .brand-text{
+
+        font-size:30px;
+    }
+
+    .big-logo{
+
+        width:58px;
+        height:58px;
+    }
+
+    .big-logo::after{
+
+        width:20px;
+        height:42px;
+
+        left:19px;
+        top:8px;
+    }
+
+    .menu{
+
+        padding:
+
+            6px 7px;
+
+        font-size:11px;
+    }
+
+    .controls{
+
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="browser">
+
+    <div class="titlebar">
+
+        <div class="logo"></div>
+
+        <div class="title">
+            Opera 3.1 — World Wide Web Navigator
+        </div>
+
+        <div class="controls">
+
+            <button class="control">_</button>
+            <button class="control">□</button>
+            <button class="control">×</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MENU -->
+
+    <div class="menu-bar">
+
+        <div class="menu">
+
+            Arquivo
+
+            <div class="dropdown">
+
+                <div class="option" onclick="createTab()">
+                    Nova aba
+                </div>
+
+                <div class="option" onclick="goHome()">
+                    Página inicial
+                </div>
+
+                <div class="option" onclick="showDownloads()">
+                    Downloads
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu">
+
+            Navegação
+
+            <div class="dropdown">
+
+                <div class="option" onclick="back()">
+                    ◀ Voltar
+                </div>
+
+                <div class="option" onclick="forward()">
+                    ▶ Avançar
+                </div>
+
+                <div class="option" onclick="reload()">
+                    ↻ Atualizar
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu">
+
+            Favoritos
+
+            <div class="dropdown">
+
+                <div class="option" onclick="addFavorite()">
+                    ★ Adicionar favorito
+                </div>
+
+                <div class="option" onclick="showFavorites()">
+                    Gerenciar favoritos
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu">
+
+            Ferramentas
+
+            <div class="dropdown">
+
+                <div class="option" onclick="showHistory()">
+                    Histórico
+                </div>
+
+                <div class="option" onclick="showDashboard()">
+                    Informações
+                </div>
+
+                <div class="option" onclick="showSettings()">
+                    Configurações
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ABAS -->
+
+    <div
+        class="tab-bar"
+        id="tabBar"
+    >
+
+        <button
+            class="new-tab win-button"
+            id="newTabButton"
+            onclick="createTab()"
+        >
+            +
+        </button>
+
+    </div>
+
+
+    <!-- TOOLBAR -->
+
+    <div class="toolbar">
+
+        <button class="tool win-button" onclick="back()">◀</button>
+
+        <button class="tool win-button" onclick="forward()">▶</button>
+
+        <button class="tool win-button" onclick="reload()">↻</button>
+
+        <button class="tool win-button" onclick="goHome()">⌂</button>
+
+        <button class="tool win-button" onclick="toggleSidebar()">☰</button>
+
+
+        <div class="address-container">
+
+            <span class="protocol">
+                WWW
+            </span>
+
+            <input
+                id="address"
+                placeholder="Digite um endereço ou pesquise..."
+            >
+
+        </div>
+
+
+        <button
+            class="go win-button"
+            onclick="navigate()"
+        >
+            Ir
+        </button>
+
+
+        <button
+            class="tool win-button"
+            onclick="addFavorite()"
+        >
+            ★
+        </button>
+
+    </div>
+
+
+    <div class="main">
+
+
+        <!-- SIDEBAR -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <div class="side-header">
+                OPERA PAINEL
+            </div>
+
+
+            <div
+                class="side-item"
+                onclick="goHome()"
+            >
+
+                <div class="side-icon">
+                    ⌂
+                </div>
+
+                <span class="side-text">
+                    Início
+                </span>
+
+            </div>
+
+
+            <div
+                class="side-item"
+                onclick="showFavorites()"
+            >
+
+                <div class="side-icon">
+                    ★
+                </div>
+
+                <span class="side-text">
+                    Favoritos
+                </span>
+
+            </div>
+
+
+            <div
+                class="side-item"
+                onclick="showHistory()"
+            >
+
+                <div class="side-icon">
+                    ◷
+                </div>
+
+                <span class="side-text">
+                    Histórico
+                </span>
+
+            </div>
+
+
+            <div
+                class="side-item"
+                onclick="showDownloads()"
+            >
+
+                <div class="side-icon">
+                    ↓
+                </div>
+
+                <span class="side-text">
+                    Downloads
+                </span>
+
+            </div>
+
+
+            <div
+                class="side-item"
+                onclick="showDashboard()"
+            >
+
+                <div class="side-icon">
+                    ▣
+                </div>
+
+                <span class="side-text">
+                    Informações
+                </span>
+
+            </div>
+
+
+            <div
+                class="side-item"
+                onclick="showSettings()"
+            >
+
+                <div class="side-icon">
+                    ⚙
+                </div>
+
+                <span class="side-text">
+                    Configurações
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+
+        <main class="content">
+
+            <div
+                class="page"
+                id="page"
+            ></div>
+
+        </main>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div class="statusbar">
+
+        <div id="status">
+            Pronto.
+        </div>
+
+        <div class="indicator">
+            🛡 Protegido
+        </div>
+
+        <div class="indicator">
+            ● VPN
+        </div>
+
+    </div>
+
+</div>
+
+
+<div
+    class="notification"
+    id="notification"
+></div>
+
+
+<script>
+
+/* ===============================
+   ESTADO
+================================ */
+
+let tabs = [];
+
+let activeTab = null;
+
+let tabID = 0;
+
+
+/* ===============================
+   ELEMENTOS
+================================ */
+
+const page =
+    document.getElementById("page");
+
+const address =
+    document.getElementById("address");
+
+const tabBar =
+    document.getElementById("tabBar");
+
+const sidebar =
+    document.getElementById("sidebar");
+
+const status =
+    document.getElementById("status");
+
+
+/* ===============================
+   CRIAR ABA
+================================ */
+
+function createTab(){
+
+    tabID++;
+
+    const tab = {
+
+        id:"tab" + tabID,
+
+        title:"Nova Aba",
+
+        type:"home",
+
+        url:"",
+
+        history:[],
+
+        index:-1
+
+    };
+
+
+    tabs.push(tab);
+
+    activeTab = tab.id;
+
+    renderTabs();
+
+    goHome();
+
+}
+
+
+/* ===============================
+   ABA ATIVA
+================================ */
+
+function currentTab(){
+
+    return tabs.find(
+        tab => tab.id === activeTab
+    );
+
+}
+
+
+/* ===============================
+   RENDERIZAR ABAS
+================================ */
+
+function renderTabs(){
+
+    const button =
+        document.getElementById(
+            "newTabButton"
+        );
+
+
+    tabBar.innerHTML = "";
+
+
+    tabs.forEach(tab => {
+
+        const element =
+            document.createElement("div");
+
+        element.className =
+            "tab " +
+            (
+                tab.id === activeTab
+                ? "active"
+                : ""
+            );
+
+
+        element.innerHTML = `
+
+            <div class="tab-icon"></div>
+
+            <div class="tab-title">
+
+                ${escapeHTML(tab.title)}
+
+            </div>
+
+            <div class="close">
+                ×
+            </div>
+
+        `;
+
+
+        element.onclick = () => {
+
+            activeTab = tab.id;
+
+            renderTabs();
+
+            renderCurrent();
+
+        };
+
+
+        element
+        .querySelector(".close")
+        .onclick = event => {
+
+            event.stopPropagation();
+
+            closeTab(tab.id);
+
+        };
+
+
+        tabBar.appendChild(element);
+
+    });
+
+
+    tabBar.appendChild(button);
+
+}
+
+
+/* ===============================
+   FECHAR ABA
+================================ */
+
+function closeTab(id){
+
+    if(tabs.length === 1){
+
+        goHome();
+
+        return;
+
+    }
+
+
+    const index =
+        tabs.findIndex(
+            tab => tab.id === id
+        );
+
+
+    tabs.splice(index,1);
+
+
+    if(activeTab === id){
+
+        activeTab =
+            tabs[
+                Math.max(
+                    0,
+                    index - 1
+                )
+            ].id;
+
+    }
+
+
+    renderTabs();
+
+    renderCurrent();
+
+}
+
+
+/* ===============================
+   HOME
+================================ */
+
+function goHome(){
+
+    const tab =
+        currentTab();
+
+    tab.type =
+        "home";
+
+    tab.title =
+        "Página Inicial";
+
+    tab.url =
+        "";
+
+    address.value =
+        "";
+
+    renderTabs();
+
+    renderHome();
+
+}
+
+
+function renderHome(){
+
+    page.innerHTML = `
+
+        <div class="home">
+
+            <div class="home-header">
+
+                <div class="big-logo"></div>
+
+                <div class="brand-text">
+
+                    Opera <span>3.1</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="home-subtitle">
+
+                O navegador para explorar a World Wide Web
+
+            </div>
+
+
+            <div class="search-box">
+
+                <input
+                    id="homeSearch"
+                    placeholder="O que você deseja encontrar?"
+                >
+
+                <button
+                    class="win-button"
+                    onclick="searchHome()"
+                >
+                    Pesquisar
+                </button>
+
+            </div>
+
+
+            <div class="window">
+
+                <div class="window-title">
+
+                    World Wide Web — Locais Favoritos
+
+                </div>
+
+
+                <div class="window-content">
+
+                    <div class="speed-grid">
+
+
+                        <div
+                            class="speed"
+                            onclick="search('Google')"
+                        >
+
+                            <div class="speed-logo">
+                                G
+                            </div>
+
+                            Google
+
+                        </div>
+
+
+                        <div
+                            class="speed"
+                            onclick="search('YouTube')"
+                        >
+
+                            <div class="speed-logo">
+                                ▶
+                            </div>
+
+                            YouTube
+
+                        </div>
+
+
+                        <div
+                            class="speed"
+                            onclick="search('GitHub')"
+                        >
+
+                            <div class="speed-logo">
+                                &lt;/&gt;
+                            </div>
+
+                            GitHub
+
+                        </div>
+
+
+                        <div
+                            class="speed"
+                            onclick="search('Wikipedia')"
+                        >
+
+                            <div class="speed-logo">
+                                W
+                            </div>
+
+                            Wikipedia
+
+                        </div>
+
+
+                        <div
+                            class="speed"
+                            onclick="search('Programação HTML CSS JavaScript')"
+                        >
+
+                            <div class="speed-logo">
+                                JS
+                            </div>
+
+                            Programação
+
+                        </div>
+
+
+                        <div
+                            class="speed"
+                            onclick="search('Inteligência Artificial')"
+                        >
+
+                            <div class="speed-logo">
+                                AI
+                            </div>
+
+                            Inteligência Artificial
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ===============================
+   PESQUISA
+================================ */
+
+function searchHome(){
+
+    const input =
+        document.getElementById(
+            "homeSearch"
+        );
+
+    if(input.value.trim()){
+
+        search(
+            input.value.trim()
+        );
+
+    }
+
+}
+
+
+function search(query){
+
+    openURL(
+
+        "https://www.google.com/search?q=" +
+
+        encodeURIComponent(query)
+
+    );
+
+}
+
+
+/* ===============================
+   NAVEGAÇÃO
+================================ */
+
+function navigate(){
+
+    let url =
+        address.value.trim();
+
+    if(!url) return;
+
+
+    if(
+        !url.startsWith("http://")
+        &&
+        !url.startsWith("https://")
+    ){
+
+        if(
+            url.includes(".")
+            &&
+            !url.includes(" ")
+        ){
+
+            url =
+                "https://" + url;
+
+        }
+
+        else{
+
+            search(url);
+
+            return;
+
+        }
+
+    }
+
+
+    openURL(url);
+
+}
+
+
+function openURL(url){
+
+    const tab =
+        currentTab();
+
+    tab.type =
+        "browser";
+
+    tab.url =
+        url;
+
+    tab.title =
+        domain(url);
+
+
+    tab.history =
+        tab.history.slice(
+            0,
+            tab.index + 1
+        );
+
+
+    tab.history.push(url);
+
+    tab.index =
+        tab.history.length - 1;
+
+
+    address.value =
+        url;
+
+
+    saveHistory(url);
+
+    renderTabs();
+
+    renderBrowser(url);
+
+}
+
+
+/* ===============================
+   BROWSER
+================================ */
+
+function renderBrowser(url){
+
+    page.innerHTML = `
+
+        <div style="
+            width:100%;
+            height:100%;
+            display:flex;
+            flex-direction:column;
+        ">
+
+            <div style="
+                padding:8px;
+                background:#c0c0c0;
+                border-bottom:2px solid #808080;
+                font-size:12px;
+            ">
+
+                🌐 ${escapeHTML(url)}
+
+            </div>
+
+
+            <iframe
+
+                id="frame"
+
+                src="${escapeAttribute(url)}"
+
+                style="
+                    width:100%;
+                    flex:1;
+                    border:none;
+                    background:white;
+                "
+
+            ></iframe>
+
+        </div>
+
+    `;
+
+
+    status.textContent =
+        "Carregando página...";
+
+
+    const frame =
+        document.getElementById("frame");
+
+
+    frame.onload = () => {
+
+        status.textContent =
+            "Página carregada.";
+
+    };
+
+}
+
+
+/* ===============================
+   VOLTAR / AVANÇAR
+================================ */
+
+function back(){
+
+    const tab =
+        currentTab();
+
+    if(tab.index > 0){
+
+        tab.index--;
+
+        tab.url =
+            tab.history[
+                tab.index
+            ];
+
+        address.value =
+            tab.url;
+
+        renderBrowser(tab.url);
+
+    }
+
+}
+
+
+function forward(){
+
+    const tab =
+        currentTab();
+
+    if(
+        tab.index
+        <
+        tab.history.length - 1
+    ){
+
+        tab.index++;
+
+        tab.url =
+            tab.history[
+                tab.index
+            ];
+
+        address.value =
+            tab.url;
+
+        renderBrowser(tab.url);
+
+    }
+
+}
+
+
+function reload(){
+
+    const frame =
+        document.getElementById("frame");
+
+    if(frame){
+
+        frame.src =
+            frame.src;
+
+    }
+
+}
+
+
+/* ===============================
+   FAVORITOS
+================================ */
+
+function addFavorite(){
+
+    const tab =
+        currentTab();
+
+    if(!tab.url){
+
+        notify(
+            "Abra um site primeiro."
+        );
+
+        return;
+
+    }
+
+
+    let favorites =
+        getStorage(
+            "operaFavorites"
+        );
+
+
+    const exists =
+        favorites.some(
+            favorite =>
+            favorite.url === tab.url
+        );
+
+
+    if(exists){
+
+        notify(
+            "Este site já está nos favoritos."
+        );
+
+        return;
+
+    }
+
+
+    favorites.push({
+
+        title:tab.title,
+
+        url:tab.url
+
+    });
+
+
+    saveStorage(
+        "operaFavorites",
+        favorites
+    );
+
+
+    notify(
+        "★ Favorito adicionado!"
+    );
+
+}
+
+
+/* ===============================
+   FAVORITOS PÁGINA
+================================ */
+
+function showFavorites(){
+
+    currentTab().type =
+        "favorites";
+
+    currentTab().title =
+        "Favoritos";
+
+    renderTabs();
+
+    const favorites =
+        getStorage(
+            "operaFavorites"
+        );
+
+
+    page.innerHTML = `
+
+        <div class="home">
+
+            <div class="window">
+
+                <div class="window-title">
+
+                    ★ Meus Favoritos
+
+                </div>
+
+
+                <div class="window-content">
+
+                    <div id="favoriteList">
+
+                        ${favorites.length
+                            ? favorites.map(
+                                (favorite,index) => `
+
+                                <div class="item">
+
+                                    <div
+                                        class="item-main"
+                                        onclick="openURL('${escapeAttribute(favorite.url)}')"
+                                    >
+
+                                        <strong>
+                                            ${escapeHTML(favorite.title)}
+                                        </strong>
+
+                                        <br>
+
+                                        <small>
+                                            ${escapeHTML(favorite.url)}
+                                        </small>
+
+                                    </div>
+
+
+                                    <button
+                                        class="win-button"
+                                        onclick="removeFavorite(${index})"
+                                    >
+                                        ×
+                                    </button>
+
+                                </div>
+
+                            `
+                            ).join("")
+                            :
+                            "<p>Nenhum favorito salvo.</p>"
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function removeFavorite(index){
+
+    let favorites =
+        getStorage(
+            "operaFavorites"
+        );
+
+    favorites.splice(index,1);
+
+    saveStorage(
+        "operaFavorites",
+        favorites
+    );
+
+    showFavorites();
+
+}
+
+
+/* ===============================
+   HISTÓRICO
+================================ */
+
+function saveHistory(url){
+
+    let history =
+        getStorage(
+            "operaHistory"
+        );
+
+
+    history.unshift({
+
+        url:url,
+
+        date:
+            new Date()
+            .toLocaleString()
+
+    });
+
+
+    history =
+        history.slice(
+            0,
+            100
+        );
+
+
+    saveStorage(
+        "operaHistory",
+        history
+    );
+
+}
+
+
+function showHistory(){
+
+    currentTab().type =
+        "history";
+
+    currentTab().title =
+        "Histórico";
+
+    renderTabs();
+
+    const history =
+        getStorage(
+            "operaHistory"
+        );
+
+
+    page.innerHTML = `
+
+        <div class="home">
+
+            <div class="window">
+
+                <div class="window-title">
+
+                    ◷ Histórico de Navegação
+
+                </div>
+
+
+                <div class="window-content">
+
+                    <button
+                        class="win-button"
+                        onclick="clearHistory()"
+                    >
+                        Limpar histórico
+                    </button>
+
+                    <br><br>
+
+
+                    ${
+                        history.length
+                        ?
+
+                        history.map(
+                            item => `
+
+                            <div class="item">
+
+                                <div
+                                    class="item-main"
+                                    onclick="openURL('${escapeAttribute(item.url)}')"
+                                >
+
+                                    <strong>
+                                        ${escapeHTML(domain(item.url))}
+                                    </strong>
+
+                                    <br>
+
+                                    <small>
+                                        ${escapeHTML(item.url)}
+                                    </small>
+
+                                    <br>
+
+                                    <small>
+                                        ${escapeHTML(item.date)}
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        `
+                        ).join("")
+
+                        :
+
+                        "<p>Histórico vazio.</p>"
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function clearHistory(){
+
+    localStorage.removeItem(
+        "operaHistory"
+    );
+
+    notify(
+        "Histórico apagado."
+    );
+
+    showHistory();
+
+}
+
+
+/* ===============================
+   DOWNLOADS
+================================ */
+
+function showDownloads(){
+
+    currentTab().type =
+        "downloads";
+
+    currentTab().title =
+        "Downloads";
+
+    renderTabs();
+
+
+    page.innerHTML = `
+
+        <div class="home">
+
+            <div class="window">
+
+                <div class="window-title">
+
+                    ↓ Download Manager
+
+                </div>
+
+
+                <div class="window-content">
+
+                    <h3>
+                        Gerenciador de Downloads
+                    </h3>
+
+                    <div class="item">
+
+                        <div>
+
+                            Nenhum download ativo.
+
+                            <br>
+
+                            <small>
+                                Os downloads aparecerão aqui.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ===============================
+   DASHBOARD
+================================ */
+
+function showDashboard(){
+
+    currentTab().type =
+        "dashboard";
+
+    currentTab().title =
+        "Informações";
+
+    renderTabs();
+
+
+    const favorites =
+        getStorage(
+            "operaFavorites"
+        );
+
+    const history =
+        getStorage(
+            "operaHistory"
+        );
+
+
+    page.innerHTML = `
+
+        <div class="home">
+
+            <div class="window">
+
+                <div class="window-title">
+
+                    ▣ Opera Information Center
+
+                </div>
+
+
+                <div class="window-content">
+
+                    <h3>
+                        Estatísticas
+                    </h3>
+
+
+                    <p>
+                        Abas abertas:
+                        <strong>${tabs.length}</strong>
+                    </p>
+
+                    <p>
+                        Favoritos:
+                        <strong>${favorites.length}</strong>
+                    </p>
+
+                    <p>
+                        Histórico:
+                        <strong>${history.length}</strong>
+                    </p>
+
+                    <p>
+                        Versão:
+                        <strong>Opera 3.1</strong>
+                    </p>
+
+
+                    <hr>
+
+
+                    <h3>
+                        Sistema
+                    </h3>
+
+                    <p>● Navegador operacional</p>
+
+                    <p>● Proteção ativa</p>
+
+                    <p>● Modo retrô ativado</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ===============================
+   CONFIGURAÇÕES
+================================ */
+
+function showSettings(){
+
+    currentTab().type =
+        "settings";
+
+    currentTab().title =
+        "Configurações";
+
+    renderTabs();
+
+
+    page.innerHTML = `
+
+        <div class="home">
+
+            <div class="window">
+
+                <div class="window-title">
+
+                    ⚙ Configurações do Opera
+
+                </div>
+
+
+                <div class="window-content">
+
+                    <h3>
+                        Interface
+                    </h3>
+
+                    <button
+                        class="win-button"
+                        onclick="toggleTheme()"
+                    >
+                        Alterar tema
+                    </button>
+
+
+                    <button
+                        class="win-button"
+                        onclick="toggleSidebar()"
+                    >
+                        Mostrar/Ocultar painel
+                    </button>
+
+
+                    <hr>
+
+
+                    <h3>
+                        Dados
+                    </h3>
+
+                    <button
+                        class="win-button"
+                        onclick="clearData()"
+                    >
+                        Apagar dados locais
+                    </button>
+
+
+                    <hr>
+
+
+                    <h3>
+                        Sobre
+                    </h3>
+
+                    <p>
+                        Opera 3.1 Experimental Edition
+                    </p>
+
+                    <p>
+                        Navegador criado inteiramente
+                        em HTML, CSS e JavaScript.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ===============================
+   SIDEBAR
+================================ */
+
+function toggleSidebar(){
+
+    sidebar.classList.toggle(
+        "closed"
+    );
+
+}
+
+
+/* ===============================
+   TEMA
+================================ */
+
+function toggleTheme(){
+
+    document.body.classList.toggle(
+        "dark"
+    );
+
+    const enabled =
+        document.body.classList.contains(
+            "dark"
+        );
+
+
+    localStorage.setItem(
+
+        "operaDark",
+
+        enabled
+
+    );
+
+
+    notify(
+        enabled
+        ?
+        "Tema escuro ativado."
+        :
+        "Tema clássico ativado."
+    );
+
+}
+
+
+/* ===============================
+   DADOS
+================================ */
+
+function clearData(){
+
+    if(
+        confirm(
+            "Deseja apagar favoritos e histórico?"
+        )
+    ){
+
+        localStorage.removeItem(
+            "operaFavorites"
+        );
+
+        localStorage.removeItem(
+            "operaHistory"
+        );
+
+        notify(
+            "Dados apagados."
+        );
+
+    }
+
+}
+
+
+/* ===============================
+   RENDER ABA
+================================ */
+
+function renderCurrent(){
+
+    const tab =
+        currentTab();
+
+    if(!tab) return;
+
+
+    if(tab.type === "home")
+        renderHome();
+
+    if(tab.type === "browser")
+        renderBrowser(tab.url);
+
+    if(tab.type === "favorites")
+        showFavorites();
+
+    if(tab.type === "history")
+        showHistory();
+
+    if(tab.type === "downloads")
+        showDownloads();
+
+    if(tab.type === "dashboard")
+        showDashboard();
+
+    if(tab.type === "settings")
+        showSettings();
+
+}
+
+
+/* ===============================
+   NOTIFICAÇÕES
+================================ */
+
+function notify(message){
+
+    const notification =
+        document.getElementById(
+            "notification"
+        );
+
+    notification.textContent =
+        message;
+
+    notification.style.display =
+        "block";
+
+
+    setTimeout(
+        () => {
+
+            notification.style.display =
+                "none";
+
+        },
+        2500
+    );
+
+}
+
+
+/* ===============================
+   STORAGE
+================================ */
+
+function getStorage(key){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(key)
+        ) || [];
+
+    }
+
+    catch{
+
+        return [];
+
+    }
+
+}
+
+
+function saveStorage(key,data){
+
+    localStorage.setItem(
+
+        key,
+
+        JSON.stringify(data)
+
+    );
+
+}
+
+
+/* ===============================
+   UTILITÁRIOS
+================================ */
+
+function domain(url){
+
+    try{
+
+        return new URL(url).hostname;
+
+    }
+
+    catch{
+
+        return "Nova Página";
+
+    }
+
+}
+
+
+function escapeHTML(value){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value;
+
+    return div.innerHTML;
+
+}
+
+
+function escapeAttribute(value){
+
+    return String(value)
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;");
+
+}
+
+
+/* ===============================
+   ENTER
+================================ */
+
+address.addEventListener(
+
+    "keydown",
+
+    event => {
+
+        if(
+            event.key === "Enter"
+        ){
+
+            navigate();
+
+        }
+
+    }
+
+);
+
+
+/* ===============================
+   ATALHOS
+================================ */
+
+document.addEventListener(
+
+    "keydown",
+
+    event => {
+
+
+        if(
+            event.ctrlKey
+            &&
+            event.key.toLowerCase() === "t"
+        ){
+
+            event.preventDefault();
+
+            createTab();
+
+        }
+
+
+        if(
+            event.ctrlKey
+            &&
+            event.key.toLowerCase() === "w"
+        ){
+
+            event.preventDefault();
+
+            closeTab(activeTab);
+
+        }
+
+
+        if(
+            event.ctrlKey
+            &&
+            event.key.toLowerCase() === "l"
+        ){
+
+            event.preventDefault();
+
+            address.focus();
+
+        }
+
+
+        if(
+            event.altKey
+            &&
+            event.key === "ArrowLeft"
+        ){
+
+            back();
+
+        }
+
+
+        if(
+            event.altKey
+            &&
+            event.key === "ArrowRight"
+        ){
+
+            forward();
+
+        }
+
+    }
+
+);
+
+
+/* ===============================
+   INICIAR
+================================ */
+
+if(
+    localStorage.getItem(
+        "operaDark"
+    )
+    ===
+    "true"
+){
+
+    document.body.classList.add(
+        "dark"
+    );
+
+}
+
+
+createTab();
+
+</script>
+
+</body>
+</html>
